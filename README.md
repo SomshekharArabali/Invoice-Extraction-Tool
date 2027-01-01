@@ -1,4 +1,4 @@
-# Invoice Checker: [Your name]
+# Invoice Checker: Somashekhar Arabali
 
 ## The problem, in my words
 Clerks retype supplier invoices into a payment system. This is slow, mistakes slip through, and one invoice was recently paid twice. The goal is not only to extract data, but to show the clerk what can be trusted and what needs checking, and to catch duplicates before payment.
