@@ -176,5 +176,5 @@ AI tools accelerated planning, implementation and debugging, but the output stil
 
 ## Demo
 
-[Add your deployed application URL or link to your 3–5 minute screen recording.]
+https://drive.google.com/file/d/19hfpUPAJtf77uc2hLExuvQrYyrHCpq5Z/view?usp=sharing
 
