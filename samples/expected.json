@@ -1,0 +1,190 @@
+[
+  {
+    "file": "01_clean.pdf",
+    "truth": {
+      "vendor": "Northside Office Supplies Ltd",
+      "invoice_number": "INV-1042",
+      "invoice_date": "2026-12-15",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "10",
+          "4.50",
+          "45.00"
+        ],
+        [
+          "5",
+          "2.00",
+          "10.00"
+        ]
+      ],
+      "subtotal": "55.00",
+      "discount": null,
+      "tax": "11.00",
+      "total": "66.00"
+    },
+    "expect": "Checks passed"
+  },
+  {
+    "file": "02_wrong_total.pdf",
+    "truth": {
+      "vendor": "Harbour Cleaning Services",
+      "invoice_number": "HC-889",
+      "invoice_date": "2026-11-02",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "4",
+          "80.00",
+          "320.00"
+        ]
+      ],
+      "subtotal": "320.00",
+      "discount": null,
+      "tax": "64.00",
+      "total": "438.00"
+    },
+    "expect": "Validation failed"
+  },
+  {
+    "file": "03_no_number.pdf",
+    "truth": {
+      "vendor": "Greenfield Gardening",
+      "invoice_number": null,
+      "invoice_date": "2026-10-20",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "3",
+          "55.00",
+          "165.00"
+        ]
+      ],
+      "subtotal": "165.00",
+      "discount": null,
+      "tax": "33.00",
+      "total": "198.00"
+    },
+    "expect": "Needs review"
+  },
+  {
+    "file": "04_two_pages_discount.pdf",
+    "truth": {
+      "vendor": "Apex Electrical Ltd",
+      "invoice_number": "AE/2026/0417",
+      "invoice_date": "2026-09-09",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "6",
+          "37.50",
+          "225.00"
+        ],
+        [
+          "40",
+          "3.25",
+          "130.00"
+        ],
+        [
+          "12",
+          "42.00",
+          "504.00"
+        ]
+      ],
+      "subtotal": "859.00",
+      "discount": "40.00",
+      "tax": "163.80",
+      "total": "982.80"
+    },
+    "expect": "Checks passed"
+  },
+  {
+    "file": "05_ambiguous_date.pdf",
+    "truth": {
+      "vendor": "Bright Print Co",
+      "invoice_number": "BP-3301",
+      "invoice_date": "2026-04-03",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "2000",
+          "0.06",
+          "120.00"
+        ]
+      ],
+      "subtotal": "120.00",
+      "discount": null,
+      "tax": "24.00",
+      "total": "144.00"
+    },
+    "expect": "Checks passed"
+  },
+  {
+    "file": "06_tilted_photo.jpg",
+    "truth": {
+      "vendor": "Riverside Catering",
+      "invoice_number": "RC-5567",
+      "invoice_date": "2026-12-01",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "25",
+          "6.40",
+          "160.00"
+        ]
+      ],
+      "subtotal": "160.00",
+      "discount": null,
+      "tax": "32.00",
+      "total": "192.00"
+    },
+    "expect": "Needs review"
+  },
+  {
+    "file": "07_poor_scan.png",
+    "truth": {
+      "vendor": "Castle Security Ltd",
+      "invoice_number": "CS-80138",
+      "invoice_date": "2026-08-18",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "38",
+          "18.75",
+          "712.50"
+        ]
+      ],
+      "subtotal": "712.50",
+      "discount": null,
+      "tax": "142.50",
+      "total": "855.00"
+    },
+    "expect": "Needs review"
+  },
+  {
+    "file": "08_duplicate.pdf",
+    "truth": {
+      "vendor": "NORTHSIDE OFFICE SUPPLIES LIMITED",
+      "invoice_number": "inv 1042",
+      "invoice_date": "2026-12-15",
+      "currency": "GBP",
+      "line_items": [
+        [
+          "10",
+          "4.50",
+          "45.00"
+        ],
+        [
+          "5",
+          "2.00",
+          "10.00"
+        ]
+      ],
+      "subtotal": "55.00",
+      "discount": null,
+      "tax": "11.00",
+      "total": "66.00"
+    },
+    "expect": "Duplicate suspected"
+  }
+]
