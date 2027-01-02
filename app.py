@@ -1,6 +1,6 @@
 """Clerk's review screen. Run with: streamlit run app.py"""
 import hashlib
-
+import os
 import pandas as pd
 import pymupdf
 import streamlit as st
@@ -16,6 +16,12 @@ from src.validation import REVIEW, Issue, status, validate
 
 load_dotenv(override=True)
 st.set_page_config(page_title="Invoice checker", layout="wide")
+try:
+    for name in ("GEMINI_API_KEY", "GEMINI_MODEL"):
+        if name in st.secrets:
+            os.environ[name] = st.secrets[name]
+except FileNotFoundError:
+    pass  # no secrets file locally, so .env is used
 store = InvoiceStore()
 
 st.title("Invoice checker")
