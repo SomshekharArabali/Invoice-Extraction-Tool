@@ -39,7 +39,8 @@ class InvoiceStore:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS invoices ("
                 "id INTEGER PRIMARY KEY, vendor TEXT, number TEXT, total TEXT, "
-                "invoice_date TEXT, currency TEXT, data TEXT NOT NULL)"
+                "invoice_date TEXT, currency TEXT, data TEXT NOT NULL, "
+                "note TEXT, approved_at TEXT DEFAULT CURRENT_TIMESTAMP)"
             )
 
     def find_duplicates(self, invoice: Invoice) -> list[str]:
@@ -60,10 +61,15 @@ class InvoiceStore:
                 found.append(f"Record {row_id}: same vendor, total and date.")
         return found
 
-    def save(self, invoice: Invoice) -> None:
+    def save(self, invoice: Invoice, note: str = "") -> None:
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute(
-                "INSERT INTO invoices (vendor, number, total, invoice_date, currency, data) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (*_keys(invoice), invoice.model_dump_json()),
+                "INSERT INTO invoices (vendor, number, total, invoice_date, currency, data, note) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (*_keys(invoice), invoice.model_dump_json(), note),
             )
+
+    def approved(self) -> list[tuple[Invoice, str, str]]:
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute("SELECT data, note, approved_at FROM invoices ORDER BY id").fetchall()
+        return [(Invoice.model_validate_json(d), n or "", t) for d, n, t in rows]

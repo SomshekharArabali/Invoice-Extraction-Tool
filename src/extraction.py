@@ -136,7 +136,10 @@ def _call_gemini(document: Document) -> RawInvoice:
     if not key:
         raise ExtractionError("GEMINI_API_KEY is not set.")
     try:
-        client = genai.Client(api_key=key)
+        retry = types.HttpRetryOptions(attempts=4, initial_delay=2,
+                                       http_status_codes=[503])
+        client = genai.Client(api_key=key,
+                              http_options=types.HttpOptions(retry_options=retry))
         response = client.models.generate_content(
             model=os.environ.get("GEMINI_MODEL", DEFAULT_MODEL),
             contents=[

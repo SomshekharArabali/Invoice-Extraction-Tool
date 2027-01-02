@@ -1,5 +1,7 @@
 pydantic>=2,<3
 pymupdf
 google-genai
-pytest
 python-dotenv
+streamlit
+pandas
+pytest
